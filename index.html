@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Sourdough Bulk Fermentation Timer</title>
+<title>Sourdough Studio — Timer & Recipe Builder</title>
+<meta name="description" content="Plan sourdough recipes by flour, hydration, starter and salt, then track bulk fermentation with temperature guidance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -198,6 +199,36 @@ footer a { color: var(--sourdough); text-decoration: none; }
 
 @keyframes rv { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 @keyframes fadeDown { from { opacity:0; transform:translateY(-16px); } to { opacity:1; transform:translateY(0); } }
+
+/* Recipe builder — shares existing parchment and wheat design */
+.tabs { gap: 2px; }
+@media (max-width: 390px) {
+  .tab-btn { padding: 10px 1px; min-width: 0; }
+  .tab-btn .tab-label { font-size: 9px; letter-spacing: 0; }
+  .tab-btn .tab-icon { font-size: 18px; }
+}
+.recipe-intro { color: var(--text-light); font-size: 13px; line-height: 1.8; margin-bottom: 22px; }
+.recipe-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.recipe-field { min-width: 0; }
+.recipe-field label { display: block; font-size: 11px; letter-spacing: .05em; color: var(--text-light); margin-bottom: 7px; line-height: 1.5; }
+.recipe-field input { width: 100%; min-width: 0; border: 1.5px solid var(--wheat); background: var(--cream); border-radius: 7px; padding: 12px; color: var(--dark-crust); font: 500 18px 'DM Mono', monospace; }
+.recipe-field input:focus { outline: 3px solid rgba(200,149,106,.22); border-color: var(--crust); }
+.recipe-helper { font-size: 11px; line-height: 1.65; color: var(--text-light); margin: 13px 0 0; }
+.recipe-error { color: #a23127; margin: 12px 0; min-height: 1.4em; font-size: 12px; }
+.recipe-heading { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: var(--dark-crust); margin: 8px 0 14px; }
+.recipe-ingredients { border-top: 1px solid var(--mellow); margin-top: 20px; padding-top: 12px; }
+.recipe-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--mellow); }
+.recipe-line span { font-size: 12px; color: var(--text-light); }
+.recipe-line strong { font-size: 19px; color: var(--dark-crust); white-space: nowrap; }
+.recipe-total { margin-top: 15px; padding: 15px; background: #ece3d5; border-radius: 8px; display: flex; justify-content: space-between; gap: 12px; align-items: center; font-size: 12px; }
+.recipe-total strong { font-size: 23px; color: var(--dark-crust); }
+.recipe-details { font-size: 11px; line-height: 1.9; color: var(--text-light); margin: 14px 0 0; }
+.recipe-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+.recipe-actions button { flex: 1; min-width: 135px; border-radius: 7px; padding: 13px 12px; font: 500 12px 'DM Mono',monospace; cursor:pointer; }
+.recipe-actions .primary { background: var(--dark-crust); color: white; border: 1px solid var(--dark-crust); }
+.recipe-actions .secondary { background: var(--cream); color: var(--dark-crust); border: 1px solid var(--wheat); }
+.recipe-note { margin-top:14px; padding:12px; background:#f2eadf; border-left:3px solid var(--wheat); font-size:11px; line-height:1.7; color:var(--text-light); }
+@media (max-width: 350px) { .recipe-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -228,6 +259,9 @@ footer a { color: var(--sourdough); text-decoration: none; }
   </button>
   <button class="tab-btn" id="tab3" onclick="switchTab(3)">
     <span class="tab-icon">🔪</span><span class="tab-label" id="lT3">Scoring</span>
+  </button>
+  <button class="tab-btn" id="tab4" onclick="switchTab(4)">
+    <span class="tab-icon">⚖️</span><span class="tab-label" id="lT4">Recipe</span>
   </button>
 </div>
 
@@ -366,6 +400,40 @@ footer a { color: var(--sourdough); text-decoration: none; }
   <div class="score-grid" id="scoreGrid"></div>
   <div class="sf-note" style="margin-top:20px;" id="lScoreTip"></div>
 </div>
+</div>
+
+
+<!-- TAB 4: Recipe Builder -->
+<div class="tab-panel" id="panel4">
+  <div class="card">
+    <h2 class="recipe-heading" id="recipeTitle">Sourdough Recipe Builder</h2>
+    <p class="recipe-intro" id="recipeIntro">Choose your total flour and target hydration. Your starter's flour and water are included automatically.</p>
+    <div class="recipe-grid">
+      <div class="recipe-field"><label for="recipeFlour" id="recipeFlourLabel">Total flour (g)</label><input id="recipeFlour" type="number" min="100" max="10000" step="10" value="500" inputmode="decimal"></div>
+      <div class="recipe-field"><label for="recipeHydration" id="recipeHydLabel">Target hydration (%)</label><input id="recipeHydration" type="number" min="40" max="110" step="0.5" value="75" inputmode="decimal"></div>
+      <div class="recipe-field"><label for="recipeStarter" id="recipeStarterLabel">Starter amount (g)</label><input id="recipeStarter" type="number" min="0" max="10000" step="5" value="100" inputmode="decimal"></div>
+      <div class="recipe-field"><label for="recipeStarterHyd" id="recipeStarterHydLabel">Starter hydration (%)</label><input id="recipeStarterHyd" type="number" min="40" max="200" step="1" value="100" inputmode="decimal"></div>
+      <div class="recipe-field"><label for="recipeSalt" id="recipeSaltLabel">Salt (%)</label><input id="recipeSalt" type="number" min="0" max="5" step="0.1" value="2.7" inputmode="decimal"></div>
+    </div>
+    <p class="recipe-helper" id="recipeHelper">Salt defaults to 2.7% of total flour. Starter is measured in grams; its flour and water both count toward the dough.</p>
+    <div class="recipe-error" id="recipeError" role="status" aria-live="polite"></div>
+    <div id="recipeResults" aria-live="polite">
+      <div class="recipe-ingredients">
+        <h3 class="recipe-heading" id="recipeMixTitle">What to mix</h3>
+        <div class="recipe-line"><span id="recipeAddFlourLabel">Flour to add</span><strong id="recipeAddFlour">450 g</strong></div>
+        <div class="recipe-line"><span id="recipeAddWaterLabel">Water to add</span><strong id="recipeAddWater">325 g</strong></div>
+        <div class="recipe-line"><span id="recipeAddStarterLabel">Active starter</span><strong id="recipeAddStarter">100 g</strong></div>
+        <div class="recipe-line"><span id="recipeAddSaltLabel">Salt</span><strong id="recipeAddSalt">13.5 g</strong></div>
+      </div>
+      <div class="recipe-total"><span id="recipeTotalLabel">Total dough weight</span><strong id="recipeTotal">888.5 g</strong></div>
+      <p class="recipe-details" id="recipeDetails"></p>
+    </div>
+    <div class="recipe-actions">
+      <button type="button" class="primary" id="recipeCopy" onclick="copyRecipe()">Copy recipe</button>
+      <button type="button" class="secondary" id="recipeReset" onclick="resetRecipe()">Reset values</button>
+    </div>
+    <div class="recipe-note" id="recipeNote">This recipe builder calculates ingredient weights; fermentation time still depends on dough temperature, starter activity, and actual dough rise. Use the Timer tab to plan your bulk fermentation.</div>
+  </div>
 </div>
 
 <footer>
@@ -553,11 +621,12 @@ function setLang(l) {
   document.getElementById('lFooter').textContent = t.footer;
   document.getElementById('lFooter2').textContent = t.footer2;
   buildScoreGrid();
+  recipeLanguage();
   if (document.getElementById('sfGrid').children.length > 0) rebuildSF();
 }
 
 function switchTab(i) {
-  for (var j = 0; j < 4; j++) {
+  for (var j = 0; j < 5; j++) {
     document.getElementById('tab'+j).classList.toggle('active', j===i);
     document.getElementById('panel'+j).classList.toggle('active', j===i);
   }
@@ -573,6 +642,7 @@ window.addEventListener('DOMContentLoaded', function() {
   hs.value = ch; ms.value = cm; document.getElementById('timeAmPm').value = ap;
   document.getElementById('tempInput').addEventListener('input', updateGauge);
   buildScoreGrid();
+  initRecipe();
 });
 
 function setUnit(u) {
@@ -727,6 +797,140 @@ function buildScoreGrid() {
   var t = T[lang]; var grid = document.getElementById('scoreGrid'); grid.innerHTML = '';
   t.scores.forEach(function(s){ var d=document.createElement('div'); d.className='score-card'; d.innerHTML='<span class="score-emoji">'+s.emoji+'</span><div class="score-name">'+s.name+'</div><div class="score-desc">'+s.desc+'</div>'; grid.appendChild(d); });
   document.getElementById('lScoreTip').textContent = t.scoreTip;
+}
+
+/* Accurate baker's percentage recipe calculations.
+   Total flour includes the flour already present in the starter. */
+var RECIPE_KEY = 'sourdough-recipe-builder-v1';
+var recipeText = '';
+var RECIPE_LABELS = {
+  en: {
+    tab:'Recipe', title:'Sourdough Recipe Builder',
+    intro:"Choose your total flour and target hydration. Your starter's flour and water are included automatically.",
+    flour:'Total flour (g)', hyd:'Target hydration (%)', starter:'Starter amount (g)',
+    starterHyd:'Starter hydration (%)', salt:'Salt (%)',
+    helper:'Salt defaults to 2.7% of total flour. Starter is measured in grams; its flour and water both count toward the dough.',
+    mix:'What to mix', addFlour:'Flour to add', addWater:'Water to add', addStarter:'Active starter',
+    addSalt:'Salt', total:'Total dough weight', copy:'Copy recipe', reset:'Reset values',
+    note:'This recipe builder calculates ingredient weights; fermentation time still depends on dough temperature, starter activity, and actual dough rise. Use the Timer tab to plan your bulk fermentation.',
+    error:'Check the amounts: the starter cannot contain more flour or water than your recipe allows.',
+    invalid:'Enter valid amounts within the displayed limits.',
+    details:'Starter adds {F} g flour and {W} g water · Prefermented flour {P}% · Starter {S}% of total flour.',
+    copied:'Copied!'
+  },
+  es: {
+    tab:'Receta', title:'Creador de Recetas de Masa Madre',
+    intro:'Elige la harina total y la hidratación deseada. Incluye automáticamente la harina y el agua de tu masa madre.',
+    flour:'Harina total (g)', hyd:'Hidratación deseada (%)', starter:'Cantidad de masa madre (g)',
+    starterHyd:'Hidratación de masa madre (%)', salt:'Sal (%)',
+    helper:'La sal comienza en 2,7% de la harina total. La masa madre se mide en gramos; su harina y agua cuentan para la masa.',
+    mix:'Ingredientes a mezclar', addFlour:'Harina que debes añadir', addWater:'Agua que debes añadir',
+    addStarter:'Masa madre activa', addSalt:'Sal', total:'Peso total de la masa',
+    copy:'Copiar receta', reset:'Restablecer',
+    note:'Esta herramienta calcula ingredientes. La fermentación depende de la temperatura, actividad de la masa madre y subida real. Usa la pestaña del temporizador.',
+    error:'Revisa las cantidades: la masa madre contiene más harina o agua de la que permite esta receta.',
+    invalid:'Introduce cantidades válidas dentro de los límites indicados.',
+    details:'La masa madre aporta {F} g de harina y {W} g de agua · Harina prefermentada {P}% · Masa madre {S}% de la harina total.',
+    copied:'¡Copiado!'
+  }
+};
+function recipeLanguage() {
+  var r = RECIPE_LABELS[lang];
+  var names = {
+    lT4:r.tab, recipeTitle:r.title, recipeIntro:r.intro, recipeFlourLabel:r.flour,
+    recipeHydLabel:r.hyd, recipeStarterLabel:r.starter, recipeStarterHydLabel:r.starterHyd,
+    recipeSaltLabel:r.salt, recipeHelper:r.helper, recipeMixTitle:r.mix,
+    recipeAddFlourLabel:r.addFlour, recipeAddWaterLabel:r.addWater,
+    recipeAddStarterLabel:r.addStarter, recipeAddSaltLabel:r.addSalt,
+    recipeTotalLabel:r.total, recipeCopy:r.copy, recipeReset:r.reset, recipeNote:r.note
+  };
+  Object.keys(names).forEach(function(id){ document.getElementById(id).textContent = names[id]; });
+  updateRecipe();
+}
+function recipeNumber(id, min, max) {
+  var el = document.getElementById(id);
+  var raw = el.value.trim();
+  var n = Number(raw);
+  return raw !== '' && Number.isFinite(n) && n >= min && n <= max ? n : null;
+}
+function recipeFormat(value) {
+  return (Math.round(value*10)/10).toLocaleString(lang==='es'?'es-ES':'en-US',{maximumFractionDigits:1});
+}
+function updateRecipe() {
+  var r = RECIPE_LABELS[lang];
+  var f = recipeNumber('recipeFlour',100,10000);
+  var h = recipeNumber('recipeHydration',40,110);
+  var st = recipeNumber('recipeStarter',0,10000);
+  var sh = recipeNumber('recipeStarterHyd',40,200);
+  var salt = recipeNumber('recipeSalt',0,5);
+  var err = document.getElementById('recipeError');
+  var results = document.getElementById('recipeResults');
+  var copy = document.getElementById('recipeCopy');
+  if ([f,h,st,sh,salt].some(function(v){return v===null;})) {
+    err.textContent=r.invalid; results.hidden=true; copy.disabled=true; recipeText=''; return;
+  }
+  var starterFlour=st/(1+sh/100);
+  var starterWater=st-starterFlour;
+  var addedFlour=f-starterFlour;
+  var addedWater=f*h/100-starterWater;
+  if (addedFlour < -0.000001 || addedWater < -0.000001) {
+    err.textContent=r.error; results.hidden=true; copy.disabled=true; recipeText=''; return;
+  }
+  addedFlour=Math.max(0,addedFlour);
+  addedWater=Math.max(0,addedWater);
+  var gramsSalt=f*salt/100;
+  var total=f+f*h/100+gramsSalt;
+  var details=r.details.replace('{F}',recipeFormat(starterFlour)).replace('{W}',recipeFormat(starterWater))
+    .replace('{P}',recipeFormat(starterFlour/f*100)).replace('{S}',recipeFormat(st/f*100));
+  var rows=[
+    ['recipeAddFlour',addedFlour],
+    ['recipeAddWater',addedWater],
+    ['recipeAddStarter',st],
+    ['recipeAddSalt',gramsSalt],
+    ['recipeTotal',total]
+  ];
+  rows.forEach(function(pair){document.getElementById(pair[0]).textContent=recipeFormat(pair[1])+' g';});
+  document.getElementById('recipeDetails').textContent=details;
+  recipeText=r.title+'\n'+
+    r.flour+': '+recipeFormat(f)+' g\n'+r.hyd+': '+recipeFormat(h)+'%\n'+r.starterHyd+': '+recipeFormat(sh)+'%\n'+
+    r.addFlour+': '+recipeFormat(addedFlour)+' g\n'+r.addWater+': '+recipeFormat(addedWater)+' g\n'+
+    r.addStarter+': '+recipeFormat(st)+' g\n'+r.addSalt+': '+recipeFormat(gramsSalt)+' g\n'+
+    r.total+': '+recipeFormat(total)+' g\n'+details;
+  results.hidden=false; copy.disabled=false; err.textContent='';
+  try {
+    localStorage.setItem(RECIPE_KEY,JSON.stringify({flour:f,hydration:h,starter:st,starterHyd:sh,salt:salt}));
+  } catch(e) {}
+}
+function initRecipe() {
+  var ids=['recipeFlour','recipeHydration','recipeStarter','recipeStarterHyd','recipeSalt'];
+  var data=null;
+  try { data=JSON.parse(localStorage.getItem(RECIPE_KEY)||'null'); } catch(e) {}
+  if(data && typeof data==='object'){
+    var keys=['flour','hydration','starter','starterHyd','salt'];
+    ids.forEach(function(id,i){if(typeof data[keys[i]]==='number' && Number.isFinite(data[keys[i]])) document.getElementById(id).value=data[keys[i]];});
+  }
+  ids.forEach(function(id){document.getElementById(id).addEventListener('input',updateRecipe);});
+  recipeLanguage();
+}
+function resetRecipe() {
+  var vals={recipeFlour:500,recipeHydration:75,recipeStarter:100,recipeStarterHyd:100,recipeSalt:2.7};
+  Object.keys(vals).forEach(function(id){document.getElementById(id).value=vals[id];});
+  updateRecipe();
+}
+function copyRecipe() {
+  if (!recipeText) return;
+  var btn=document.getElementById('recipeCopy');
+  var original=RECIPE_LABELS[lang].copy;
+  function done(){btn.textContent=RECIPE_LABELS[lang].copied;setTimeout(function(){btn.textContent=RECIPE_LABELS[lang].copy;},1400);}
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(recipeText).then(done).catch(function(){fallbackCopy();});
+  } else fallbackCopy();
+  function fallbackCopy(){
+    var area=document.createElement('textarea'); area.value=recipeText;area.style.position='fixed';area.style.opacity='0';
+    document.body.appendChild(area);area.select();
+    try{if(document.execCommand('copy')) done();else btn.textContent=original;}catch(e){btn.textContent=original;}
+    area.remove();
+  }
 }
 </script>
 </body>
