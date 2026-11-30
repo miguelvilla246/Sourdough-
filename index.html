@@ -755,7 +755,7 @@ function switchTab(i) {
     document.getElementById('tab'+j).setAttribute('aria-current',active?'page':'false');
     document.getElementById('panel'+j).classList.toggle('active',active);
   });
-  window.scrollTo({top:0,behavior:'instant'});
+  window.scrollTo(0,0);
 }
 
 window.addEventListener('DOMContentLoaded', function() {
