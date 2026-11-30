@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Sourdough Studio — Timer & Recipe Builder</title>
 <meta name="description" content="Plan sourdough recipes by flour, hydration, starter and salt, then track bulk fermentation with temperature guidance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -229,6 +229,71 @@ footer a { color: var(--sourdough); text-decoration: none; }
 .recipe-actions .secondary { background: var(--cream); color: var(--dark-crust); border: 1px solid var(--wheat); }
 .recipe-note { margin-top:14px; padding:12px; background:#f2eadf; border-left:3px solid var(--wheat); font-size:11px; line-height:1.7; color:var(--text-light); }
 @media (max-width: 350px) { .recipe-grid { grid-template-columns: 1fr; } }
+
+/* Studio 2.0: readable, focused mobile-first navigation */
+body { max-width: 960px; margin: 0 auto; padding-bottom: 100px; }
+header { margin-bottom: 22px; }
+header h1 { font-size: clamp(2.35rem, 6vw, 3.7rem); }
+header .subtitle { font-size: 13px; }
+.tabs { display:flex; width:100%; gap:4px; background:var(--warm-white); border:1px solid var(--mellow); padding:5px; border-radius:15px; margin-bottom:24px; }
+.tab-btn { border-bottom:0; border-radius:10px; padding:11px 5px; min-width:0; }
+.tab-btn.active { background:#efe3d1; color:var(--dark-crust); border-bottom:0; }
+.tab-btn .tab-label { font-size:11px; letter-spacing:0; }
+.tab-btn .tab-icon { font-size:21px; }
+.tab-panel { animation:rv .25s ease both; }
+.card { border-radius:16px; }
+.studio-hero { background:linear-gradient(145deg,#fdf8ef,#efdfc8); border:1px solid var(--wheat); border-radius:20px; padding:clamp(22px,5vw,40px); box-shadow:var(--card-shadow); }
+.studio-kicker { font-size:10px; font-weight:500; letter-spacing:.19em; color:var(--crust); margin-bottom:15px; }
+.studio-hero h2 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(29px,5vw,42px); line-height:1.14; color:var(--dark-crust); max-width:530px; }
+.studio-hero p { color:var(--text-light); font-size:14px; line-height:1.8; max-width:560px; margin:18px 0 23px; }
+.studio-primary { font-family:'DM Mono',monospace; border:1px solid var(--dark-crust); border-radius:11px; background:var(--dark-crust); color:white; min-height:47px; padding:12px 19px; font-size:12px; font-weight:500; cursor:pointer; }
+.studio-primary:hover { background:var(--crust); }
+.studio-primary:disabled { opacity:.45; cursor:not-allowed; }
+.studio-home-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px; }
+.studio-action { text-align:left; display:flex; flex-direction:column; gap:8px; min-height:140px; padding:20px; background:var(--warm-white); border:1px solid var(--mellow); border-radius:15px; cursor:pointer; color:var(--dark-crust); }
+.studio-action:hover,.studio-action:focus-visible { border-color:var(--crust); box-shadow:var(--card-shadow); }
+.studio-action-icon { font-size:25px; }
+.studio-action strong { font-size:14px; font-weight:500; }
+.studio-action small { font-size:11px; color:var(--text-light); line-height:1.6; }
+.studio-home-count { padding:22px 3px; font-size:12px; color:var(--text-light); text-align:center; }
+.studio-details { margin-top:24px; border:1px solid var(--mellow); border-radius:12px; padding:15px; background:#faf5ed; }
+.studio-details summary { font-size:13px; color:var(--dark-crust); font-weight:500; cursor:pointer; line-height:1.5; }
+.studio-details[open] summary { margin-bottom:15px; }
+.embedded-panel > .card { box-shadow:none; padding:14px 0; border:0; background:transparent; }
+.studio-advisory { margin-top:15px; font-size:12px; line-height:1.7; color:var(--text-light); border-left:3px solid var(--wheat); background:#f3eadf; padding:12px; }
+.studio-save-row { display:flex; gap:12px; align-items:center; margin-top:22px; flex-wrap:wrap; }
+.studio-feedback { font-size:12px; color:var(--accent); }
+.studio-saved { margin-top:25px; padding-top:20px; border-top:1px solid var(--mellow); }
+.studio-saved h3 { font-family:'Playfair Display',Georgia,serif; font-size:22px; margin-bottom:8px; color:var(--dark-crust); }
+.studio-muted { font-size:12px; line-height:1.7; color:var(--text-light); margin-bottom:12px; }
+.studio-entry { display:flex; gap:12px; justify-content:space-between; align-items:flex-start; border:1px solid var(--mellow); border-radius:11px; padding:14px; margin:10px 0; background:#fdfaf5; }
+.studio-entry-main { min-width:0; flex:1; }
+.studio-entry strong { display:block; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
+.studio-entry small { display:block; font-size:11px; color:var(--text-light); line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
+.studio-entry-actions { display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end; }
+.studio-entry-actions button { font-family:'DM Mono',monospace; font-size:11px; color:var(--dark-crust); border:1px solid var(--wheat); background:transparent; border-radius:7px; cursor:pointer; padding:8px 9px; min-height:36px; }
+.studio-entry-actions .danger { color:#a34733; }
+.studio-notes-field { margin:16px 0; }
+.studio-notes-field label { font-size:12px; color:var(--text-light); line-height:1.6; display:block; margin-bottom:8px; }
+.studio-notes-field textarea { display:block; width:100%; border:1.5px solid var(--wheat); border-radius:9px; padding:12px; resize:vertical; background:var(--cream); font:13px 'DM Mono',monospace; }
+.recipe-field select,.recipe-field input[type=date] { width:100%; min-height:51px; background:var(--cream); border:1.5px solid var(--wheat); border-radius:7px; padding:10px; font:14px 'DM Mono',monospace; color:var(--dark-crust); }
+:focus-visible { outline:3px solid #c98c53; outline-offset:3px; }
+@media (max-width:600px) {
+  body { padding:18px 14px 116px; }
+  .tabs { position:fixed; z-index:40; left:0; right:0; bottom:0; margin:0; padding:7px 7px max(9px,env(safe-area-inset-bottom)); border-radius:17px 17px 0 0; border-bottom:0; box-shadow:0 -8px 30px rgba(45,31,20,.13); }
+  .tab-btn { padding:9px 2px; gap:5px; }
+  .tab-btn .tab-label { font-size:10px; }
+  .tab-btn .tab-icon { font-size:22px; }
+  .studio-home-grid { gap:10px; }
+  .studio-action { padding:16px; min-height:128px; }
+  .card { padding:22px 17px; }
+  .studio-entry { flex-direction:column; }
+  .studio-entry-actions { justify-content:flex-start; }
+  header { margin-bottom:20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
+}
 </style>
 </head>
 <body>
@@ -247,26 +312,110 @@ footer a { color: var(--sourdough); text-decoration: none; }
   <p class="subtitle" id="lSubtitle">Based on The Sourdough Journey's temperature &amp; rise method</p>
 </header>
 
-<div class="tabs">
-  <button class="tab-btn active" id="tab0" onclick="switchTab(0)">
-    <span class="tab-icon">⏱</span><span class="tab-label" id="lT0">Timer</span>
-  </button>
-  <button class="tab-btn" id="tab1" onclick="switchTab(1)">
-    <span class="tab-icon">💧</span><span class="tab-label" id="lT1">Hydration</span>
-  </button>
-  <button class="tab-btn" id="tab2" onclick="switchTab(2)">
-    <span class="tab-icon">🌱</span><span class="tab-label" id="lT2">Starter</span>
-  </button>
-  <button class="tab-btn" id="tab3" onclick="switchTab(3)">
-    <span class="tab-icon">🔪</span><span class="tab-label" id="lT3">Scoring</span>
-  </button>
-  <button class="tab-btn" id="tab4" onclick="switchTab(4)">
-    <span class="tab-icon">⚖️</span><span class="tab-label" id="lT4">Recipe</span>
-  </button>
+<nav class="tabs" aria-label="Main app navigation">
+  <button class="tab-btn active" id="tab5" type="button" onclick="switchTab(5)" aria-controls="panel5"><span class="tab-icon">⌂</span><span class="tab-label" id="lT5">Home</span></button>
+  <button class="tab-btn" id="tab4" type="button" onclick="switchTab(4)" aria-controls="panel4"><span class="tab-icon">⚖️</span><span class="tab-label" id="lT4">Recipe</span></button>
+  <button class="tab-btn" id="tab0" type="button" onclick="switchTab(0)" aria-controls="panel0"><span class="tab-icon">⏱</span><span class="tab-label" id="lT0">Timer</span></button>
+  <button class="tab-btn" id="tab2" type="button" onclick="switchTab(2)" aria-controls="panel2"><span class="tab-icon">🌾</span><span class="tab-label" id="lT2">Guide</span></button>
+  <button class="tab-btn" id="tab6" type="button" onclick="switchTab(6)" aria-controls="panel6"><span class="tab-icon">▤</span><span class="tab-label" id="lT6">Journal</span></button>
+</nav>
+
+<!-- STUDIO HOME -->
+<section class="tab-panel active" id="panel5">
+  <div class="studio-hero">
+    <div class="studio-kicker" id="studioWelcomeKicker">YOUR SOURDOUGH COMPANION</div>
+    <h2 id="studioWelcomeTitle">Better bread, one bake at a time.</h2>
+    <p id="studioWelcomeDesc">Build a precise recipe, plan your fermentation, and save what works. Everything stays on this device.</p>
+    <button type="button" class="studio-primary" onclick="switchTab(4)" id="studioStartButton">Create a recipe <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="studio-home-grid">
+    <button type="button" onclick="switchTab(4)" class="studio-action"><span class="studio-action-icon">⚖️</span><strong id="studioActionRecipe">Recipe builder</strong><small id="studioActionRecipeSub">Flour, water, starter, salt</small></button>
+    <button type="button" onclick="switchTab(0)" class="studio-action"><span class="studio-action-icon">⏱</span><strong id="studioActionTimer">Fermentation</strong><small id="studioActionTimerSub">Temperature and rise</small></button>
+    <button type="button" onclick="switchTab(2)" class="studio-action"><span class="studio-action-icon">🌾</span><strong id="studioActionGuide">Baking guide</strong><small id="studioActionGuideSub">Starter and scoring</small></button>
+    <button type="button" onclick="switchTab(6)" class="studio-action"><span class="studio-action-icon">📖</span><strong id="studioActionJournal">Baking journal</strong><small id="studioActionJournalSub">Record each loaf</small></button>
+  </div>
+  <div class="studio-home-count" id="studioHomeCount" aria-live="polite"></div>
+</section>
+
+<!-- TAB 4: Recipe Builder -->
+<div class="tab-panel" id="panel4">
+  <div class="card">
+    <h2 class="recipe-heading" id="recipeTitle">Sourdough Recipe Builder</h2>
+    <p class="recipe-intro" id="recipeIntro">Choose your total flour and target hydration. Your starter's flour and water are included automatically.</p>
+    <div class="recipe-grid">
+      <div class="recipe-field"><label for="recipeFlour" id="recipeFlourLabel">Total flour (g)</label><input id="recipeFlour" type="number" min="100" max="10000" step="10" value="500" inputmode="decimal"></div>
+      <div class="recipe-field"><label for="recipeHydration" id="recipeHydLabel">Target hydration (%)</label><input id="recipeHydration" type="number" min="40" max="110" step="0.5" value="75" inputmode="decimal"></div>
+      <div class="recipe-field"><label for="recipeStarter" id="recipeStarterLabel">Starter amount (g)</label><input id="recipeStarter" type="number" min="0" max="10000" step="5" value="100" inputmode="decimal"></div>
+      <div class="recipe-field"><label for="recipeStarterHyd" id="recipeStarterHydLabel">Starter hydration (%)</label><input id="recipeStarterHyd" type="number" min="40" max="200" step="1" value="100" inputmode="decimal"></div>
+      <div class="recipe-field"><label for="recipeSalt" id="recipeSaltLabel">Salt (%)</label><input id="recipeSalt" type="number" min="0" max="5" step="0.1" value="2.7" inputmode="decimal"></div>
+    </div>
+    <p class="recipe-helper" id="recipeHelper">Salt defaults to 2.7% of total flour. Starter is measured in grams; its flour and water both count toward the dough.</p>
+    <div class="recipe-error" id="recipeError" role="status" aria-live="polite"></div>
+    <div id="recipeResults" aria-live="polite">
+      <div class="recipe-ingredients">
+        <h3 class="recipe-heading" id="recipeMixTitle">What to mix</h3>
+        <div class="recipe-line"><span id="recipeAddFlourLabel">Flour to add</span><strong id="recipeAddFlour">450 g</strong></div>
+        <div class="recipe-line"><span id="recipeAddWaterLabel">Water to add</span><strong id="recipeAddWater">325 g</strong></div>
+        <div class="recipe-line"><span id="recipeAddStarterLabel">Active starter</span><strong id="recipeAddStarter">100 g</strong></div>
+        <div class="recipe-line"><span id="recipeAddSaltLabel">Salt</span><strong id="recipeAddSalt">13.5 g</strong></div>
+      </div>
+      <div class="recipe-total"><span id="recipeTotalLabel">Total dough weight</span><strong id="recipeTotal">888.5 g</strong></div>
+      <p class="recipe-details" id="recipeDetails"></p>
+    </div>
+    <div class="recipe-actions">
+      <button type="button" class="primary" id="recipeCopy" onclick="copyRecipe()">Copy recipe</button>
+      <button type="button" class="secondary" id="recipeReset" onclick="resetRecipe()">Reset values</button>
+    </div>
+    <div class="recipe-note" id="recipeNote">This recipe builder calculates ingredient weights; fermentation time still depends on dough temperature, starter activity, and actual dough rise. Use the Timer tab to plan your bulk fermentation.</div>
+  </div>
+    <div class="studio-save-row">
+      <button class="studio-primary" type="button" onclick="saveRecipe()" id="studioSaveRecipe">♡ Save recipe</button>
+      <span class="studio-feedback" id="studioRecipeFeedback" role="status" aria-live="polite"></span>
+    </div>
+    <section class="studio-saved" aria-labelledby="studioSavedTitle">
+      <h3 id="studioSavedTitle">Saved recipes</h3>
+      <p class="studio-muted" id="studioSavedHint">Stored privately on this device. No account needed.</p>
+      <div id="studioSavedList"></div>
+    </section>
+    <details class="studio-details"><summary id="studioHydSummary">Already mixed? Check your actual hydration</summary>
+      <!-- TAB 1: Hydration -->
+<div class="embedded-panel" id="panel1">
+<div class="card">
+  <div class="field-group">
+    <label class="flabel" id="lFlourLabel">Flour weight (g)</label>
+    <input type="number" class="full-input" id="flourInput" min="100" max="5000" step="10" placeholder="500"/>
+  </div>
+  <div class="field-group">
+    <label class="flabel" id="lWaterLabel">Water weight (g)</label>
+    <input type="number" class="full-input" id="waterInput" min="50" max="5000" step="10" placeholder="375"/>
+  </div>
+  <div class="field-group">
+    <label class="flabel" id="lStarterLabel">Starter weight (g) <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:12px;" id="lStarterNote">(if included)</span></label>
+    <input type="number" class="full-input" id="starterInput" min="0" max="500" step="5" placeholder="100"/>
+  </div>
+  <div class="field-group">
+    <label class="flabel" id="lStarterHydLabel">Starter hydration %</label>
+    <input type="number" class="full-input" id="starterHydInput" min="50" max="150" step="5" placeholder="100"/>
+  </div>
+  <button class="calc-btn" id="lHydBtn" onclick="calcHydration()">Calculate Hydration →</button>
+  <div class="hydr-result" id="hydrResult">
+    <div class="big-pct" id="hydrPct">—</div>
+    <div class="hydration-tag" id="hydrTag">—</div>
+    <div class="hydration-bar"><div class="hydration-fill" id="hydrFill" style="width:0%"></div></div>
+    <div class="hyd-scale">
+      <span id="lHydLow">55% stiff</span><span id="lHydMid">75% classic</span><span id="lHydHigh">90%+ slack</span>
+    </div>
+    <div style="margin-top:16px;" id="hydrBreakdown"></div>
+  </div>
+</div>
+</div>
+
+
+    </details>
 </div>
 
 <!-- TAB 0: Timer -->
-<div class="tab-panel active" id="panel0">
+<div class="tab-panel" id="panel0">
 <div class="card">
   <div class="field-group">
     <label class="flabel" id="lStartLabel">Start time — when bulk fermentation begins</label>
@@ -331,38 +480,6 @@ footer a { color: var(--sourdough); text-decoration: none; }
 </div>
 </div>
 
-<!-- TAB 1: Hydration -->
-<div class="tab-panel" id="panel1">
-<div class="card">
-  <div class="field-group">
-    <label class="flabel" id="lFlourLabel">Flour weight (g)</label>
-    <input type="number" class="full-input" id="flourInput" min="100" max="5000" step="10" placeholder="500"/>
-  </div>
-  <div class="field-group">
-    <label class="flabel" id="lWaterLabel">Water weight (g)</label>
-    <input type="number" class="full-input" id="waterInput" min="50" max="5000" step="10" placeholder="375"/>
-  </div>
-  <div class="field-group">
-    <label class="flabel" id="lStarterLabel">Starter weight (g) <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:12px;" id="lStarterNote">(if included)</span></label>
-    <input type="number" class="full-input" id="starterInput" min="0" max="500" step="5" placeholder="100"/>
-  </div>
-  <div class="field-group">
-    <label class="flabel" id="lStarterHydLabel">Starter hydration %</label>
-    <input type="number" class="full-input" id="starterHydInput" min="50" max="150" step="5" placeholder="100"/>
-  </div>
-  <button class="calc-btn" id="lHydBtn" onclick="calcHydration()">Calculate Hydration →</button>
-  <div class="hydr-result" id="hydrResult">
-    <div class="big-pct" id="hydrPct">—</div>
-    <div class="hydration-tag" id="hydrTag">—</div>
-    <div class="hydration-bar"><div class="hydration-fill" id="hydrFill" style="width:0%"></div></div>
-    <div class="hyd-scale">
-      <span id="lHydLow">55% stiff</span><span id="lHydMid">75% classic</span><span id="lHydHigh">90%+ slack</span>
-    </div>
-    <div style="margin-top:16px;" id="hydrBreakdown"></div>
-  </div>
-</div>
-</div>
-
 <!-- TAB 2: Starter Health -->
 <div class="tab-panel" id="panel2">
 <div class="card">
@@ -391,10 +508,10 @@ footer a { color: var(--sourdough); text-decoration: none; }
     <div class="sf-note" id="starterAdvice" style="margin-top:16px;"></div>
   </div>
 </div>
-</div>
-
-<!-- TAB 3: Scoring -->
-<div class="tab-panel" id="panel3">
+    <div class="studio-advisory" id="studioStarterDisclaimer">This is a rough observation guide—not a validated health score. Visible mold or unusual pink/orange discoloration means the starter should be discarded.</div>
+    <details class="studio-details" open><summary id="studioScoringSummary">Scoring patterns & tips</summary>
+    <!-- TAB 3: Scoring -->
+<div class="embedded-panel" id="panel3">
 <div class="card">
   <p style="font-size:14px;color:var(--text-light);line-height:1.75;margin-bottom:6px;" id="lScoreIntro">Scoring controls how your bread opens during baking. Choose your pattern based on your loaf style.</p>
   <div class="score-grid" id="scoreGrid"></div>
@@ -403,38 +520,33 @@ footer a { color: var(--sourdough); text-decoration: none; }
 </div>
 
 
-<!-- TAB 4: Recipe Builder -->
-<div class="tab-panel" id="panel4">
-  <div class="card">
-    <h2 class="recipe-heading" id="recipeTitle">Sourdough Recipe Builder</h2>
-    <p class="recipe-intro" id="recipeIntro">Choose your total flour and target hydration. Your starter's flour and water are included automatically.</p>
-    <div class="recipe-grid">
-      <div class="recipe-field"><label for="recipeFlour" id="recipeFlourLabel">Total flour (g)</label><input id="recipeFlour" type="number" min="100" max="10000" step="10" value="500" inputmode="decimal"></div>
-      <div class="recipe-field"><label for="recipeHydration" id="recipeHydLabel">Target hydration (%)</label><input id="recipeHydration" type="number" min="40" max="110" step="0.5" value="75" inputmode="decimal"></div>
-      <div class="recipe-field"><label for="recipeStarter" id="recipeStarterLabel">Starter amount (g)</label><input id="recipeStarter" type="number" min="0" max="10000" step="5" value="100" inputmode="decimal"></div>
-      <div class="recipe-field"><label for="recipeStarterHyd" id="recipeStarterHydLabel">Starter hydration (%)</label><input id="recipeStarterHyd" type="number" min="40" max="200" step="1" value="100" inputmode="decimal"></div>
-      <div class="recipe-field"><label for="recipeSalt" id="recipeSaltLabel">Salt (%)</label><input id="recipeSalt" type="number" min="0" max="5" step="0.1" value="2.7" inputmode="decimal"></div>
-    </div>
-    <p class="recipe-helper" id="recipeHelper">Salt defaults to 2.7% of total flour. Starter is measured in grams; its flour and water both count toward the dough.</p>
-    <div class="recipe-error" id="recipeError" role="status" aria-live="polite"></div>
-    <div id="recipeResults" aria-live="polite">
-      <div class="recipe-ingredients">
-        <h3 class="recipe-heading" id="recipeMixTitle">What to mix</h3>
-        <div class="recipe-line"><span id="recipeAddFlourLabel">Flour to add</span><strong id="recipeAddFlour">450 g</strong></div>
-        <div class="recipe-line"><span id="recipeAddWaterLabel">Water to add</span><strong id="recipeAddWater">325 g</strong></div>
-        <div class="recipe-line"><span id="recipeAddStarterLabel">Active starter</span><strong id="recipeAddStarter">100 g</strong></div>
-        <div class="recipe-line"><span id="recipeAddSaltLabel">Salt</span><strong id="recipeAddSalt">13.5 g</strong></div>
-      </div>
-      <div class="recipe-total"><span id="recipeTotalLabel">Total dough weight</span><strong id="recipeTotal">888.5 g</strong></div>
-      <p class="recipe-details" id="recipeDetails"></p>
-    </div>
-    <div class="recipe-actions">
-      <button type="button" class="primary" id="recipeCopy" onclick="copyRecipe()">Copy recipe</button>
-      <button type="button" class="secondary" id="recipeReset" onclick="resetRecipe()">Reset values</button>
-    </div>
-    <div class="recipe-note" id="recipeNote">This recipe builder calculates ingredient weights; fermentation time still depends on dough temperature, starter activity, and actual dough rise. Use the Timer tab to plan your bulk fermentation.</div>
-  </div>
+
+    </details>
 </div>
+
+<!-- STUDIO JOURNAL -->
+<section class="tab-panel" id="panel6">
+  <div class="card">
+    <h2 class="recipe-heading" id="studioJournalTitle">Baking journal</h2>
+    <p class="recipe-intro" id="studioJournalIntro">Record each bake so you can repeat your best loaves.</p>
+    <form id="studioJournalForm">
+      <div class="recipe-grid">
+        <div class="recipe-field"><label for="journalName" id="journalNameLabel">Loaf name</label><input id="journalName" type="text" maxlength="70" placeholder="Sunday sourdough" required></div>
+        <div class="recipe-field"><label for="journalDate" id="journalDateLabel">Bake date</label><input type="date" id="journalDate" required></div>
+        <div class="recipe-field"><label for="journalHydration" id="journalHydrationLabel">Hydration (%)</label><input type="number" id="journalHydration" step="0.5" min="40" max="110" value="75"></div>
+        <div class="recipe-field"><label for="journalRating" id="journalRatingLabel">Result (1–5)</label><select id="journalRating"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></div>
+      </div>
+      <div class="studio-notes-field"><label for="journalNotes" id="journalNotesLabel">Notes (rise, crumb, timing, changes)</label><textarea id="journalNotes" rows="4" maxlength="1000" placeholder="What worked? What would you change?"></textarea></div>
+      <button type="submit" class="studio-primary" id="journalSaveButton">Save bake</button>
+      <p class="studio-feedback" id="journalFeedback" role="status" aria-live="polite"></p>
+    </form>
+    <div class="studio-saved">
+      <h3 id="journalHistoryTitle">Past bakes</h3>
+      <p class="studio-muted" id="journalPrivacy">Saved on this device. Clearing browser data may remove them.</p>
+      <div id="journalList"></div>
+    </div>
+  </div>
+</section>
 
 <footer>
   <span id="lFooter">Based on research by</span>
@@ -459,9 +571,9 @@ var unit = 'F', lang = 'en';
 
 var T = {
   en: {
-    eyebrow:'The Two-Factor Method',
-    title:'Sourdough <em>Bulk</em><br>Fermentation Timer',
-    subtitle:"Based on The Sourdough Journey's temperature & rise method",
+    eyebrow:'BAKE WITH CONFIDENCE',
+    title:'Sourdough <em>Studio</em>',
+    subtitle:'Recipes · fermentation · baking journal',
     t0:'Timer', t1:'Hydration', t2:'Starter', t3:'Scoring',
     startLabel:'Start time — when bulk fermentation begins',
     tempLabel:'Dough temperature',
@@ -511,13 +623,13 @@ var T = {
       {emoji:'⊕', name:'Circular', desc:'Concentric or spiral cuts on top. Rustic look, even lift. Great for boules.'}
     ],
     scoreTip:'Score quickly with a very sharp blade or lame. Cold dough straight from the fridge gives the cleanest cuts. Aim for 1–2 cm depth.',
-    footer:'Based on research by',
+    footer:'Fermentation method informed by',
     footer2:'Times are estimates. Always measure % rise to confirm. Ignore the clock — watch the dough.'
   },
   es: {
-    eyebrow:'El Método de Dos Factores',
-    title:'Temporizador de <em>Fermentación</em><br>en Masa',
-    subtitle:'Basado en el método de temperatura y subida de The Sourdough Journey',
+    eyebrow:'HORNEA CON CONFIANZA',
+    title:'Sourdough <em>Studio</em>',
+    subtitle:'Recetas · fermentación · diario de horneado',
     t0:'Timer', t1:'Hidratación', t2:'Masa Madre', t3:'Greñado',
     startLabel:'Hora de inicio — cuando comienza la fermentación en masa',
     tempLabel:'Temperatura de la masa',
@@ -567,7 +679,7 @@ var T = {
       {emoji:'⊕', name:'Circular', desc:'Cortes concéntricos o en espiral arriba. Aspecto rústico, apertura uniforme.'}
     ],
     scoreTip:'Greña rápido con una cuchilla muy afilada o lame. La masa fría del frigorífico da los cortes más limpios. Apunta a 1–2 cm de profundidad.',
-    footer:'Basado en investigación de',
+    footer:'Método de fermentación inspirado en',
     footer2:'Los tiempos son estimaciones. Siempre mide el % de subida. Ignora el reloj — observa la masa.'
   }
 };
@@ -581,9 +693,9 @@ function setLang(l) {
   document.getElementById('lTitle').innerHTML = t.title;
   document.getElementById('lSubtitle').textContent = t.subtitle;
   document.getElementById('lT0').textContent = t.t0;
-  document.getElementById('lT1').textContent = t.t1;
+  // Hydration calculator moved into the Recipe advanced section.
   document.getElementById('lT2').textContent = t.t2;
-  document.getElementById('lT3').textContent = t.t3;
+  // Scoring reference moved into the Baking Guide.
   document.getElementById('lStartLabel').textContent = t.startLabel;
   document.getElementById('lTempLabel').textContent = t.tempLabel;
   document.getElementById('lTempCool').textContent = t.tempCool;
@@ -622,14 +734,18 @@ function setLang(l) {
   document.getElementById('lFooter2').textContent = t.footer2;
   buildScoreGrid();
   recipeLanguage();
+  studioLanguage();
   if (document.getElementById('sfGrid').children.length > 0) rebuildSF();
 }
 
 function switchTab(i) {
-  for (var j = 0; j < 5; j++) {
-    document.getElementById('tab'+j).classList.toggle('active', j===i);
-    document.getElementById('panel'+j).classList.toggle('active', j===i);
-  }
+  [5,4,0,2,6].forEach(function(j) {
+    var active=j===i;
+    document.getElementById('tab'+j).classList.toggle('active',active);
+    document.getElementById('tab'+j).setAttribute('aria-current',active?'page':'false');
+    document.getElementById('panel'+j).classList.toggle('active',active);
+  });
+  window.scrollTo({top:0,behavior:'instant'});
 }
 
 window.addEventListener('DOMContentLoaded', function() {
@@ -643,6 +759,7 @@ window.addEventListener('DOMContentLoaded', function() {
   document.getElementById('tempInput').addEventListener('input', updateGauge);
   buildScoreGrid();
   initRecipe();
+  initStudio();
 });
 
 function setUnit(u) {
@@ -783,7 +900,7 @@ function calcStarter() {
   var total = aS+rS+sS;
   var vi = total<=0?0:total===1?1:total===2?2:total===3?3:total===4?4:total===5?5:6;
   document.getElementById('starterScore').textContent = t.starterScores[vi];
-  document.getElementById('starterVerdict').textContent = Math.max(0,Math.min(100,Math.round((total+1)/5*100)))+'% '+(lang==='en'?'health score':'puntuación de salud');
+  document.getElementById('starterVerdict').textContent = lang==='en'?'Observational guide — not a health score':'Guía orientativa — no es una puntuación de salud';
   document.getElementById('starterAdvice').textContent = t.starterAdvices[vi];
   var gauge = document.getElementById('starterGauge'); gauge.innerHTML = '';
   [{label:t.gaugeLabels[0],val:aS===2?(lang==='en'?'Great':'Excelente'):aS===1?(lang==='en'?'OK':'Regular'):(lang==='en'?'Slow':'Lento'),cls:aS===2?'good':aS===1?'warn':'bad'},
@@ -931,6 +1048,174 @@ function copyRecipe() {
     try{if(document.execCommand('copy')) done();else btn.textContent=original;}catch(e){btn.textContent=original;}
     area.remove();
   }
+}
+
+/* Studio 2.0 — local-only saves; deliberately no accounts or analytics */
+var STUDIO_RECIPES_KEY='sourdough-studio-recipes-v1';
+var STUDIO_JOURNAL_KEY='sourdough-studio-journal-v1';
+var STUDIO_DICT={
+  en:{
+    tabs:['Home','Recipe','Timer','Guide','Journal'],
+    kicker:'YOUR SOURDOUGH COMPANION',welcome:'Better bread, one bake at a time.',
+    desc:'Build a precise recipe, plan your fermentation, and save what works. Everything stays on this device.',
+    start:'Create a recipe →', recipe:'Recipe builder',recipeSub:'Flour, water, starter, salt',
+    timer:'Fermentation',timerSub:'Temperature and rise',guide:'Baking guide',guideSub:'Starter and scoring',
+    journal:'Baking journal',journalSub:'Record each loaf',
+    count:'{R} saved recipes · {B} recorded bakes',saveRecipe:'♡ Save recipe',saved:'Saved recipes',
+    privacy:'Stored privately on this device. No account needed.',hydrSummary:'Already mixed? Check your actual hydration',
+    scoringSummary:'Scoring patterns & tips',
+    disclaimer:'This is a rough observation guide—not a validated health score. Visible mold or unusual pink/orange discoloration means the starter should be discarded.',
+    recipeName:'Recipe name',defaultName:'My sourdough',
+    savedOk:'Recipe saved',invalid:'Please enter a valid recipe first.',empty:'No saved recipes yet.',
+    load:'Load',delete:'Delete', confirmDelete:'Delete this entry?',storageError:'Could not save. Your browser storage may be unavailable or full.',
+    journalTitle:'Baking journal',journalIntro:'Record each bake so you can repeat your best loaves.',
+    loaf:'Loaf name',date:'Bake date',hydration:'Hydration (%)',rating:'Result (1–5)',
+    notes:'Notes (rise, crumb, timing, changes)',saveBake:'Save bake',bakeSaved:'Bake saved',
+    past:'Past bakes',journalPrivacy:'Saved on this device. Clearing browser data may remove them.',
+    noBakes:'No bakes recorded yet.',nameNeeded:'Enter a loaf name.',unknown:'No notes'
+  },
+  es:{
+    tabs:['Inicio','Receta','Tiempo','Guía','Diario'],
+    kicker:'TU COMPAÑERO DE MASA MADRE',welcome:'Mejor pan, una hornada a la vez.',
+    desc:'Crea una receta precisa, planifica la fermentación y guarda lo que funciona. Todo permanece en este dispositivo.',
+    start:'Crear una receta →',recipe:'Creador de recetas',recipeSub:'Harina, agua, masa madre, sal',
+    timer:'Fermentación',timerSub:'Temperatura y subida',guide:'Guía de horneado',guideSub:'Masa madre y greñado',
+    journal:'Diario de horneado',journalSub:'Registra cada pan',
+    count:'{R} recetas guardadas · {B} hornadas registradas',saveRecipe:'♡ Guardar receta',saved:'Recetas guardadas',
+    privacy:'Guardadas en este dispositivo. No necesitas cuenta.',hydrSummary:'¿Ya mezclaste? Comprueba la hidratación real',
+    scoringSummary:'Patrones y consejos de greñado',
+    disclaimer:'Esta es una guía orientativa, no una puntuación de salud validada. Si ves moho o manchas rosadas/naranjas extrañas, desecha la masa madre.',
+    recipeName:'Nombre de la receta',defaultName:'Mi masa madre',savedOk:'Receta guardada',invalid:'Primero introduce una receta válida.',
+    empty:'Todavía no hay recetas guardadas.',load:'Cargar',delete:'Borrar',confirmDelete:'¿Borrar esta entrada?',
+    storageError:'No se pudo guardar. El almacenamiento del navegador puede no estar disponible o lleno.',
+    journalTitle:'Diario de horneado',journalIntro:'Registra cada hornada para repetir tus mejores panes.',
+    loaf:'Nombre del pan',date:'Fecha de horneado',hydration:'Hidratación (%)',rating:'Resultado (1–5)',
+    notes:'Notas (subida, miga, tiempos, cambios)',saveBake:'Guardar hornada',bakeSaved:'Hornada guardada',
+    past:'Horneadas anteriores',journalPrivacy:'Guardado en este dispositivo. Borrar los datos del navegador puede eliminarlo.',
+    noBakes:'Todavía no hay hornadas registradas.',nameNeeded:'Introduce el nombre del pan.',unknown:'Sin notas'
+  }
+};
+function studioGet(key){
+  try {var v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v.slice(0,100):[];}catch(e){return [];}
+}
+function studioPut(key,list){
+  try { localStorage.setItem(key,JSON.stringify(list.slice(0,100)));return true; } catch(e){return false;}
+}
+function studioMessage(id,message){document.getElementById(id).textContent=message;}
+function studioLanguage(){
+  var d=STUDIO_DICT[lang];
+  var ids=['lT5','lT4','lT0','lT2','lT6'];
+  ids.forEach(function(id,i){document.getElementById(id).textContent=d.tabs[i];});
+  var map={
+    studioWelcomeKicker:d.kicker,studioWelcomeTitle:d.welcome,studioWelcomeDesc:d.desc,studioStartButton:d.start,
+    studioActionRecipe:d.recipe,studioActionRecipeSub:d.recipeSub,studioActionTimer:d.timer,studioActionTimerSub:d.timerSub,
+    studioActionGuide:d.guide,studioActionGuideSub:d.guideSub,studioActionJournal:d.journal,studioActionJournalSub:d.journalSub,
+    studioSaveRecipe:d.saveRecipe,studioSavedTitle:d.saved,studioSavedHint:d.privacy,
+    studioHydSummary:d.hydrSummary,studioScoringSummary:d.scoringSummary,studioStarterDisclaimer:d.disclaimer,
+    studioJournalTitle:d.journalTitle,studioJournalIntro:d.journalIntro,journalNameLabel:d.loaf,
+    journalDateLabel:d.date,journalHydrationLabel:d.hydration,journalRatingLabel:d.rating,
+    journalNotesLabel:d.notes,journalSaveButton:d.saveBake,journalHistoryTitle:d.past,journalPrivacy:d.journalPrivacy
+  };
+  Object.keys(map).forEach(function(id){document.getElementById(id).textContent=map[id];});
+  document.getElementById('journalName').placeholder=lang==='en'?'Sunday sourdough':'Pan del domingo';
+  document.getElementById('journalNotes').placeholder=lang==='en'?'What worked? What would you change?':'¿Qué funcionó? ¿Qué cambiarías?';
+  document.documentElement.lang=lang;
+  renderStudioRecipes();renderStudioJournal();studioCount();
+}
+function studioCount(){
+  var d=STUDIO_DICT[lang];
+  document.getElementById('studioHomeCount').textContent=d.count
+    .replace('{R}',studioGet(STUDIO_RECIPES_KEY).length).replace('{B}',studioGet(STUDIO_JOURNAL_KEY).length);
+}
+function saveRecipe(){
+  if(!recipeText){studioMessage('studioRecipeFeedback',STUDIO_DICT[lang].invalid);return;}
+  var name=prompt(STUDIO_DICT[lang].recipeName,STUDIO_DICT[lang].defaultName);
+  if(name===null)return;
+  name=name.trim().slice(0,70);
+  if(!name){studioMessage('studioRecipeFeedback',STUDIO_DICT[lang].invalid);return;}
+  var values=['recipeFlour','recipeHydration','recipeStarter','recipeStarterHyd','recipeSalt']
+    .map(function(id){return Number(document.getElementById(id).value);});
+  var entry={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name:name,
+    flour:values[0],hydration:values[1],starter:values[2],starterHyd:values[3],salt:values[4],date:new Date().toISOString().slice(0,10)};
+  var all=studioGet(STUDIO_RECIPES_KEY);
+  all.unshift(entry);
+  studioMessage('studioRecipeFeedback',studioPut(STUDIO_RECIPES_KEY,all)?STUDIO_DICT[lang].savedOk:STUDIO_DICT[lang].storageError);
+  renderStudioRecipes();studioCount();
+}
+function studioEntry(container,title,subtitle,actions,notes){
+  var row=document.createElement('div');row.className='studio-entry';
+  var left=document.createElement('div');left.className='studio-entry-main';
+  var strong=document.createElement('strong');strong.textContent=title;
+  var small=document.createElement('small');small.textContent=subtitle;
+  left.appendChild(strong);left.appendChild(small);
+  if(notes){var extra=document.createElement('small');extra.textContent=notes;left.appendChild(extra);}
+  var right=document.createElement('div');right.className='studio-entry-actions';
+  actions.forEach(function(a){
+    var b=document.createElement('button');b.type='button';b.textContent=a.label;
+    if(a.danger)b.className='danger';b.addEventListener('click',a.fn);right.appendChild(b);
+  });
+  row.appendChild(left);row.appendChild(right);container.appendChild(row);
+}
+function renderStudioRecipes(){
+  var d=STUDIO_DICT[lang],el=document.getElementById('studioSavedList');el.replaceChildren();
+  var rows=studioGet(STUDIO_RECIPES_KEY);
+  if(!rows.length){var p=document.createElement('p');p.className='studio-muted';p.textContent=d.empty;el.appendChild(p);return;}
+  rows.forEach(function(item){
+    if(!item || typeof item!=='object')return;
+    studioEntry(el,String(item.name||d.defaultName),item.flour+' g · '+item.hydration+'% · '+item.date,[
+      {label:d.load,fn:function(){
+        var values={recipeFlour:item.flour,recipeHydration:item.hydration,recipeStarter:item.starter,recipeStarterHyd:item.starterHyd,recipeSalt:item.salt};
+        Object.keys(values).forEach(function(id){if(Number.isFinite(values[id]))document.getElementById(id).value=values[id];});
+        updateRecipe();studioMessage('studioRecipeFeedback','');document.getElementById('recipeFlour').focus();
+      }},
+      {label:d.delete,danger:true,fn:function(){
+        if(!confirm(d.confirmDelete))return;
+        if(!studioPut(STUDIO_RECIPES_KEY,studioGet(STUDIO_RECIPES_KEY).filter(function(r){return r.id!==item.id;}))){
+          studioMessage('studioRecipeFeedback',d.storageError);return;}
+        renderStudioRecipes();studioCount();
+      }}
+    ]);
+  });
+}
+function initStudio(){
+  var date=document.getElementById('journalDate');
+  date.value=new Date().toLocaleDateString('en-CA');
+  document.getElementById('studioJournalForm').addEventListener('submit',function(event){
+    event.preventDefault();
+    var d=STUDIO_DICT[lang];
+    var name=document.getElementById('journalName').value.trim().slice(0,70);
+    if(!name){studioMessage('journalFeedback',d.nameNeeded);return;}
+    var date=document.getElementById('journalDate').value;
+    var hydration=Number(document.getElementById('journalHydration').value);
+    var rating=Number(document.getElementById('journalRating').value);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||hydration<40||hydration>110||rating<1||rating>5){
+      studioMessage('journalFeedback',d.invalid);return;
+    }
+    var rows=studioGet(STUDIO_JOURNAL_KEY);
+    rows.unshift({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name:name,date:date,
+      hydration:hydration,rating:rating,notes:document.getElementById('journalNotes').value.trim().slice(0,1000)});
+    if(!studioPut(STUDIO_JOURNAL_KEY,rows)){studioMessage('journalFeedback',d.storageError);return;}
+    document.getElementById('journalNotes').value='';
+    studioMessage('journalFeedback',d.bakeSaved);
+    renderStudioJournal();studioCount();
+  });
+  studioLanguage();
+}
+function renderStudioJournal(){
+  var d=STUDIO_DICT[lang],el=document.getElementById('journalList');el.replaceChildren();
+  var rows=studioGet(STUDIO_JOURNAL_KEY);
+  if(!rows.length){var p=document.createElement('p');p.className='studio-muted';p.textContent=d.noBakes;el.appendChild(p);return;}
+  rows.forEach(function(item){
+    if(!item||typeof item!=='object')return;
+    studioEntry(el,String(item.name||d.defaultName),String(item.date)+' · '+item.hydration+'% · '+('★'.repeat(Math.min(5,Math.max(0,item.rating||0)))),
+      [{label:d.delete,danger:true,fn:function(){
+        if(!confirm(d.confirmDelete))return;
+        if(!studioPut(STUDIO_JOURNAL_KEY,studioGet(STUDIO_JOURNAL_KEY).filter(function(r){return r.id!==item.id;}))){
+          studioMessage('journalFeedback',d.storageError);return;
+        }
+        renderStudioJournal();studioCount();
+      }}],item.notes||'');
+  });
 }
 </script>
 </body>
