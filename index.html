@@ -237,6 +237,8 @@ footer a { color: var(--sourdough); text-decoration: none; }
 .recipe-note { margin-top:14px; padding:12px; background:#f2eadf; border-left:3px solid var(--wheat); font-size:11px; line-height:1.7; color:var(--text-light); }
 @media (max-width: 350px) { .recipe-grid { grid-template-columns: 1fr; } }
 
+.studio-recipe-name { min-width:180px; flex:1; display:flex; flex-direction:column; gap:6px; font-size:11px; color:var(--text-light); }
+.studio-recipe-name input { width:100%; min-height:44px; border:1.5px solid var(--wheat); border-radius:8px; background:var(--cream); font:13px 'DM Mono',monospace; padding:10px; color:var(--dark-crust); }
 /* Studio 2.0: readable, focused mobile-first navigation */
 body { max-width: 960px; margin: 0 auto; padding-bottom: 100px; }
 header { margin-bottom: 22px; }
@@ -314,9 +316,9 @@ header .subtitle { font-size: 13px; }
 
 <header>
   <span class="loaf-icon">🍞</span>
-  <div class="header-eyebrow" id="lEyebrow">The Two-Factor Method</div>
-  <h1 id="lTitle">Sourdough <em>Bulk</em><br>Fermentation Timer</h1>
-  <p class="subtitle" id="lSubtitle">Based on The Sourdough Journey's temperature &amp; rise method</p>
+  <div class="header-eyebrow" id="lEyebrow">BAKE WITH CONFIDENCE</div>
+  <h1 id="lTitle">Sourdough <em>Studio</em></h1>
+  <p class="subtitle" id="lSubtitle">Recipes · fermentation · baking journal</p>
 </header>
 
 <nav class="tabs" aria-label="Main app navigation">
@@ -376,6 +378,7 @@ header .subtitle { font-size: 13px; }
     <div class="recipe-note" id="recipeNote">This recipe builder calculates ingredient weights; fermentation time still depends on dough temperature, starter activity, and actual dough rise. Use the Timer tab to plan your bulk fermentation.</div>
   </div>
     <div class="studio-save-row">
+      <label class="studio-recipe-name" for="studioRecipeName"><span id="studioRecipeNameLabel">Recipe name</span><input id="studioRecipeName" type="text" maxlength="70" value="My sourdough"></label>
       <button class="studio-primary" type="button" onclick="saveRecipe()" id="studioSaveRecipe">♡ Save recipe</button>
       <span class="studio-feedback" id="studioRecipeFeedback" role="status" aria-live="polite"></span>
     </div>
@@ -1117,7 +1120,7 @@ function studioLanguage(){
     studioWelcomeKicker:d.kicker,studioWelcomeTitle:d.welcome,studioWelcomeDesc:d.desc,studioStartButton:d.start,
     studioActionRecipe:d.recipe,studioActionRecipeSub:d.recipeSub,studioActionTimer:d.timer,studioActionTimerSub:d.timerSub,
     studioActionGuide:d.guide,studioActionGuideSub:d.guideSub,studioActionJournal:d.journal,studioActionJournalSub:d.journalSub,
-    studioSaveRecipe:d.saveRecipe,studioSavedTitle:d.saved,studioSavedHint:d.privacy,
+    studioSaveRecipe:d.saveRecipe,studioRecipeNameLabel:d.recipeName,studioSavedTitle:d.saved,studioSavedHint:d.privacy,
     studioHydSummary:d.hydrSummary,studioScoringSummary:d.scoringSummary,studioStarterDisclaimer:d.disclaimer,
     studioJournalTitle:d.journalTitle,studioJournalIntro:d.journalIntro,journalNameLabel:d.loaf,
     journalDateLabel:d.date,journalHydrationLabel:d.hydration,journalRatingLabel:d.rating,
@@ -1136,9 +1139,7 @@ function studioCount(){
 }
 function saveRecipe(){
   if(!recipeText){studioMessage('studioRecipeFeedback',STUDIO_DICT[lang].invalid);return;}
-  var name=prompt(STUDIO_DICT[lang].recipeName,STUDIO_DICT[lang].defaultName);
-  if(name===null)return;
-  name=name.trim().slice(0,70);
+  var name=document.getElementById('studioRecipeName').value.trim().slice(0,70) || STUDIO_DICT[lang].defaultName;
   if(!name){studioMessage('studioRecipeFeedback',STUDIO_DICT[lang].invalid);return;}
   var values=['recipeFlour','recipeHydration','recipeStarter','recipeStarterHyd','recipeSalt']
     .map(function(id){return Number(document.getElementById(id).value);});
@@ -1186,7 +1187,8 @@ function renderStudioRecipes(){
 }
 function initStudio(){
   var date=document.getElementById('journalDate');
-  date.value=new Date().toLocaleDateString('en-CA');
+  var today=new Date();
+  date.value=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
   document.getElementById('studioJournalForm').addEventListener('submit',function(event){
     event.preventDefault();
     var d=STUDIO_DICT[lang];
