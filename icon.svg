@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Sourdough bread icon">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF9EC"/><stop offset="1" stop-color="#F4DEC0"/></linearGradient>
+  <linearGradient id="bread" x1=".2" y1="0" x2=".7" y2="1"><stop stop-color="#F7AC49"/><stop offset=".55" stop-color="#DA7D26"/><stop offset="1" stop-color="#A74E1A"/></linearGradient>
+  <linearGradient id="crumb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF4DC"/><stop offset="1" stop-color="#F6D6A5"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="105" fill="url(#bg)"/>
+<circle cx="256" cy="247" r="215" fill="#FFF8E9" opacity=".62"/>
+<path d="M190 154 Q175 125 187 100 Q207 80 194 58 M260 151 Q245 115 265 92 Q283 72 270 48 M321 154 Q307 125 323 104 Q341 85 330 64" fill="none" stroke="#DCAC68" stroke-width="11" stroke-linecap="round" opacity=".65"/>
+<ellipse cx="256" cy="407" rx="178" ry="22" fill="#DCB88A" opacity=".65"/>
+<path d="M80 344 C79 256 160 178 256 178 C355 178 433 256 432 345 C430 414 345 438 256 440 C165 438 80 412 80 344Z" fill="url(#bread)" stroke="#8F421B" stroke-width="10"/>
+<path d="M112 337 C111 259 178 202 256 198 C336 202 403 258 400 338 C390 382 341 395 258 400 C171 394 119 378 112 337Z" fill="#F6B15C" opacity=".65"/>
+<path d="M151 303 C157 244 198 209 258 204 C315 210 350 250 362 306 C324 362 188 362 151 303Z" fill="url(#crumb)"/>
+<path d="M256 350 L256 238" fill="none" stroke="#B45C24" stroke-width="9" stroke-linecap="round"/>
+<path d="M249 265 Q205 237 192 250 Q211 282 250 284 Q294 237 316 249 Q299 280 263 288 M250 302 Q211 272 189 291 Q210 319 251 323 Q301 285 327 296 Q305 325 265 329 M252 338 Q217 317 209 328 Q232 353 253 359 Q279 325 307 336 Q286 360 260 369" fill="#B85A21" stroke="#A9531B" stroke-width="3"/>
+<path d="M97 356 Q78 312 87 245 M415 356 Q434 312 425 245" fill="none" stroke="#CD9A50" stroke-width="7" stroke-linecap="round"/>
+<path d="M90 274 Q64 246 72 232 Q100 235 109 265 M90 303 Q56 290 64 273 Q100 270 109 293 M94 331 Q61 328 66 310 Q102 301 111 320 M422 274 Q448 246 440 232 Q412 235 403 265 M422 303 Q456 290 448 273 Q412 270 403 293 M418 331 Q451 328 446 310 Q410 301 401 320" fill="#D9A15C"/>
+</svg>
