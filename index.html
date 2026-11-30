@@ -303,6 +303,30 @@ header .subtitle { font-size: 13px; }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
 }
+
+/* Local-first active bulk fermentation */
+.session-date-field {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:var(--text-light);font-size:12px}
+.session-date-field input {min-width:0;max-width:180px;width:55%;padding:11px;border:1.5px solid var(--wheat);border-radius:8px;background:var(--cream);color:var(--dark-crust);font:13px 'DM Mono',monospace}
+.ferment-session {margin-top:22px;padding:21px;border-radius:15px;background:linear-gradient(145deg,#f6eee2,#e9ddcb);border:1px solid var(--wheat)}
+.ferment-session[hidden],.studio-home-resume[hidden] {display:none!important}
+.ferment-session-top{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ferment-session-kicker{font-size:10px;letter-spacing:.15em;font-weight:500;color:var(--crust)}
+.ferment-elapsed{font-family:'Playfair Display',Georgia,serif;font-size:37px;color:var(--dark-crust);line-height:1.2;margin:8px 0}
+.ferment-session-detail{font-size:11px;line-height:1.7;color:var(--text-light)}
+.ferment-session-pill{font-size:10px;background:#e2edda;color:#365d2e;padding:9px;border-radius:30px;font-weight:500}
+.ferment-progress-label{display:flex;justify-content:space-between;gap:10px;margin-top:19px;font-size:12px;color:var(--text-light)}
+.ferment-progress-label strong{color:var(--dark-crust)}
+.ferment-progress{width:100%;height:9px;border-radius:99px;background:#d6c9b7;overflow:hidden;margin:8px 0 12px}
+.ferment-progress div{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s}
+.ferment-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.ferment-secondary{border:1px solid var(--wheat);border-radius:11px;background:transparent;padding:12px 19px;color:var(--dark-crust);font:12px 'DM Mono',monospace;cursor:pointer}
+.sf-check{font-family:'DM Mono',monospace}
+.sf-check:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.studio-home-resume{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:#edf4e8;border:1px solid #9db38d;border-radius:14px;padding:16px;margin-top:15px;color:var(--dark-crust);cursor:pointer;font:inherit}
+.studio-home-resume span:first-child{font-size:25px}
+.studio-home-resume span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:4px}
+.studio-home-resume strong{font-size:13px}
+.studio-home-resume small{font-size:11px;line-height:1.5;color:var(--text-light)}
 </style>
 </head>
 <body>
@@ -343,6 +367,9 @@ header .subtitle { font-size: 13px; }
     <button type="button" onclick="switchTab(2)" class="studio-action"><span class="studio-action-icon">🌾</span><strong id="studioActionGuide">Baking guide</strong><small id="studioActionGuideSub">Starter and scoring</small></button>
     <button type="button" onclick="switchTab(6)" class="studio-action"><span class="studio-action-icon">📖</span><strong id="studioActionJournal">Baking journal</strong><small id="studioActionJournalSub">Record each loaf</small></button>
   </div>
+  <button type="button" class="studio-home-resume" id="studioHomeResume" onclick="switchTab(0)" hidden>
+    <span>⏱</span><span><strong id="studioHomeResumeTitle">Continue active fermentation</strong><small id="studioHomeResumeInfo">Tap to resume your session</small></span><span aria-hidden="true">→</span>
+  </button>
   <div class="studio-home-count" id="studioHomeCount" aria-live="polite"></div>
 </section>
 
@@ -429,6 +456,7 @@ header .subtitle { font-size: 13px; }
 <div class="card">
   <div class="field-group">
     <label class="flabel" id="lStartLabel">Start time — when bulk fermentation begins</label>
+    <div class="session-date-field"><label for="bulkStartDate" id="bulkDateLabel">Start date</label><input type="date" id="bulkStartDate" aria-label="Bulk fermentation start date"></div>
     <div class="time-picker">
       <select id="timeHour" aria-label="Hour"></select>
       <span class="time-sep">:</span>
@@ -457,6 +485,20 @@ header .subtitle { font-size: 13px; }
     </div>
   </div>
   <button class="calc-btn" id="lCalcBtn" onclick="calculate()">Calculate Bulk Fermentation Window →</button>
+  <div class="ferment-session" id="fermentSession" hidden>
+    <div class="ferment-session-top">
+      <div><span class="ferment-session-kicker" id="fermentActiveLabel">ACTIVE FERMENTATION</span>
+        <div class="ferment-elapsed" id="fermentElapsed" aria-live="off">0h 00m</div>
+        <p class="ferment-session-detail" id="fermentStarted">—</p>
+      </div>
+      <span class="ferment-session-pill" id="fermentStatus">In progress</span>
+    </div>
+    <div class="ferment-progress-label"><span id="fermentFoldLabel">Stretch & folds</span><strong id="fermentFoldCount">0 / 4</strong></div>
+    <div class="ferment-progress" role="progressbar" id="fermentFoldProgress" aria-label="Completed stretch and folds" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><div id="fermentFoldFill"></div></div>
+    <p class="ferment-session-detail" id="fermentSaveNotice">Your session is saved on this device. Close and reopen the app to resume.</p>
+    <div class="ferment-actions"><button type="button" class="studio-primary" id="fermentFinish" onclick="finishFermentation()">Finish session</button>
+    <button type="button" class="ferment-secondary" id="fermentDiscard" onclick="discardFermentation()">Discard</button></div>
+  </div>
   <div class="divider" id="resultDivider" style="display:none"></div>
   <div class="result" id="resultSection">
     <div class="result-title" id="lResTitle">Bulk Fermentation Window</div>
@@ -745,7 +787,8 @@ function setLang(l) {
   buildScoreGrid();
   recipeLanguage();
   studioLanguage();
-  if (document.getElementById('sfGrid').children.length > 0) rebuildSF();
+  fermentationLanguage();
+  if (activeFermentation) renderFermentation(activeFermentation);
 }
 
 function switchTab(i) {
@@ -770,6 +813,7 @@ window.addEventListener('DOMContentLoaded', function() {
   buildScoreGrid();
   initRecipe();
   initStudio();
+  initFermentation();
 });
 
 function setUnit(u) {
@@ -806,12 +850,18 @@ function updateGauge() {
 }
 
 function getStartTime() {
-  var h = parseInt(document.getElementById('timeHour').value);
-  var m = parseInt(document.getElementById('timeMin').value);
-  var ap = document.getElementById('timeAmPm').value;
+  var date=document.getElementById('bulkStartDate').value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  var parts=date.split('-').map(Number);
+  var h=parseInt(document.getElementById('timeHour').value,10);
+  var m=parseInt(document.getElementById('timeMin').value,10);
+  if(!Number.isInteger(h)||h<1||h>12||!Number.isInteger(m)||m<0||m>59) return null;
+  var ap=document.getElementById('timeAmPm').value;
   if (ap==='PM' && h!==12) h += 12;
   if (ap==='AM' && h===12) h = 0;
-  var d = new Date(); d.setHours(h, m, 0, 0); return d;
+  var d=new Date(parts[0],parts[1]-1,parts[2],h,m,0,0);
+  if(d.getFullYear()!==parts[0]||d.getMonth()!==parts[1]-1||d.getDate()!==parts[2]||d.getHours()!==h||d.getMinutes()!==m) return null;
+  return d;
 }
 function addHours(d,h) { return new Date(d.getTime() + h*3600000); }
 function addMins(d,m) { return new Date(d.getTime() + m*60000); }
@@ -819,43 +869,59 @@ function formatTime(d) { var h=d.getHours(),m=d.getMinutes(); var ap=h>=12?'pm':
 function fmtDur(h) { var hrs=Math.floor(h),mins=Math.round((h-hrs)*60); return hrs>0 ? hrs+'\u00a0hr'+(hrs!==1?'s':'')+(mins>0?' '+mins+'\u00a0min':'') : mins+'\u00a0min'; }
 
 var _lastStart = null;
-function rebuildSF() { if (_lastStart) buildSFGrid(_lastStart); }
-
-function buildSFGrid(start) {
-  _lastStart = start;
-  var t = T[lang];
-  var grid = document.getElementById('sfGrid'); grid.innerHTML = '';
+function rebuildSF() {
+  if(activeFermentation)buildSFGrid(new Date(activeFermentation.startAt),activeFermentation.folds);
+}
+function buildSFGrid(start,folds) {
+  _lastStart=start;
+  var t=T[lang],grid=document.getElementById('sfGrid');
+  grid.replaceChildren();
   [30,60,90,120].forEach(function(mins,i) {
-    var time = addMins(start, mins);
-    var card = document.createElement('div'); card.className = 'sf-card'; card.id = 'sfCard'+i;
-    card.innerHTML =
-      '<div class="sf-num">'+(i+1)+'</div>'+
-      '<div class="sf-info"><div class="sf-time">'+formatTime(time)+'</div><div class="sf-sub">+'+mins+' min — '+t.sfLabels[i]+'</div></div>'+
-      '<div class="sf-check" id="sfCheck'+i+'" onclick="toggleFold('+i+')" role="checkbox" aria-checked="false">✓</div>';
-    grid.appendChild(card);
+    var time=addMins(start,mins);
+    var card=document.createElement('div');card.className='sf-card'+(folds&&folds[i]?' done':'');card.id='sfCard'+i;
+    var num=document.createElement('div');num.className='sf-num';num.textContent=String(i+1);
+    var info=document.createElement('div');info.className='sf-info';
+    var hour=document.createElement('div');hour.className='sf-time';hour.textContent=formatTime(time);
+    var sub=document.createElement('div');sub.className='sf-sub';sub.textContent='+'+mins+' min — '+t.sfLabels[i];
+    info.appendChild(hour);info.appendChild(sub);
+    var check=document.createElement('button');check.type='button';check.className='sf-check';check.id='sfCheck'+i;
+    check.setAttribute('aria-label',(lang==='en'?'Fold ':'Pliegue ')+(i+1));
+    check.setAttribute('aria-pressed',folds&&folds[i]?'true':'false');check.textContent='✓';
+    check.addEventListener('click',function(){toggleFold(i);});
+    card.appendChild(num);card.appendChild(info);card.appendChild(check);grid.appendChild(card);
   });
 }
-
 function toggleFold(i) {
-  var card = document.getElementById('sfCard'+i);
-  var done = card.classList.toggle('done');
-  var chk = document.getElementById('sfCheck'+i);
-  chk.style.color = done ? 'var(--warm-white)' : 'transparent';
-  chk.setAttribute('aria-checked', done ? 'true' : 'false');
+  if(!activeFermentation)return;
+  activeFermentation.folds[i]=!activeFermentation.folds[i];
+  persistFermentation();
+  buildSFGrid(new Date(activeFermentation.startAt),activeFermentation.folds);
+  updateFermentationClock();
 }
 
 function calculate() {
-  var f = getTempF();
-  if (!f) { alert(lang==='en' ? 'Please enter a dough temperature.' : 'Por favor introduce la temperatura de la masa.'); return; }
-  var row = lookupTemp(f);
-  var start = getStartTime();
-  var t = T[lang];
+  var f=getTempF(),start=getStartTime();
+  var d=FERMENT_DICT[lang];
+  if(f===null||f<50||f>90){alert(d.tempError);return;}
+  if(!start){alert(d.dateError);return;}
+  if(start.getTime()>Date.now()+60000){alert(d.futureError);return;}
+  var same=activeFermentation&&activeFermentation.startAt===start.getTime()&&Math.abs(activeFermentation.tempF-f)<0.01;
+  if(activeFermentation&&!same&&!confirm(d.restartConfirm))return;
+  activeFermentation={version:1,startAt:start.getTime(),tempF:f,unit:unit,folds:same?activeFermentation.folds.slice():[false,false,false,false]};
+  persistFermentation();
+  renderFermentation(activeFermentation);
+}
+function renderFermentation(session) {
+  var f=session.tempF;
+  var row=lookupTemp(f);
+  var start=new Date(session.startAt);
+  var t=T[lang];
 
   document.getElementById('timeEarly').textContent = formatTime(addHours(start, row.minH));
   document.getElementById('timeLate').textContent  = formatTime(addHours(start, row.maxH));
   document.getElementById('durationEarly').textContent = '+' + fmtDur(row.minH) + ' ' + t.fromStart;
   document.getElementById('durationLate').textContent  = '+' + fmtDur(row.maxH) + ' ' + t.fromStart;
-  document.getElementById('infoTemp').textContent = unit==='F'
+  document.getElementById('infoTemp').textContent = session.unit==='F'
     ? Math.round(f) + '°F / ' + Math.round((f-32)*5/9) + '°C'
     : Math.round((f-32)*5/9) + '°C / ' + Math.round(f) + '°F';
   document.getElementById('infoRise').textContent = row.rise + '%';
@@ -873,10 +939,12 @@ function calculate() {
   else if (f <= 62) { wb.innerHTML = t.coolNote.replace('{T}',Math.round(f)).replace('{R}',row.rise); wb.classList.add('visible'); }
   else { wb.classList.remove('visible'); }
 
-  buildSFGrid(start);
+  buildSFGrid(start,session.folds);
   document.getElementById('resultDivider').style.display = 'block';
   var rs = document.getElementById('resultSection');
   rs.classList.remove('visible'); void rs.offsetWidth; rs.classList.add('visible');
+  document.getElementById('fermentSession').hidden=false;
+  updateFermentationClock();
 }
 
 function calcHydration() {
@@ -1232,6 +1300,150 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
     navigator.serviceWorker.register('./sw.js').catch(function(){ /* Offline support is optional. */ });
   });
+}
+
+/* Durable active-session state, scoped to this installed app/browser origin. */
+var FERMENT_STORAGE_KEY='sourdough-active-fermentation-v1';
+var activeFermentation=null;
+var FERMENT_DICT={
+  en:{
+    date:'Start date',active:'ACTIVE FERMENTATION',elapsed:'Elapsed time',started:'Started',
+    inProgress:'In progress',check:'Check your dough',folds:'Stretch & folds',
+    notice:'Saved on this device. Closing the app will not reset the session.',
+    finish:'Finish session',discard:'Discard',restartConfirm:'Start a new fermentation session? This replaces the current session and fold progress.',
+    finishConfirm:'Finish this fermentation session? You can add its details to the baking journal.',
+    discardConfirm:'Discard the active session and all checked folds?',
+    tempError:'Enter a valid dough temperature between 50–90°F (10–32°C).',
+    dateError:'Select a valid start date and time.',
+    futureError:'The fermentation start cannot be in the future.',
+    completed:'Completed',mins:'min',hours:'h',days:'d',
+    resume:'Continue active fermentation',
+    resumeInfo:'Started {T} · {F} of 4 folds complete',
+    finishedNote:'Bulk fermentation started {S}; finished {E}; elapsed {D}; {F}/4 stretch & folds completed; dough temperature {T}°F. Rise and readiness should be checked independently.'
+  },
+  es:{
+    date:'Fecha de inicio',active:'FERMENTACIÓN ACTIVA',elapsed:'Tiempo transcurrido',started:'Inicio',
+    inProgress:'En curso',check:'Revisa tu masa',folds:'Estiramientos y pliegues',
+    notice:'Guardado en este dispositivo. Cerrar la aplicación no reinicia la sesión.',
+    finish:'Terminar sesión',discard:'Descartar',restartConfirm:'¿Iniciar otra fermentación? Reemplazará la sesión actual y los pliegues marcados.',
+    finishConfirm:'¿Terminar esta fermentación? Puedes agregar sus detalles al diario.',
+    discardConfirm:'¿Descartar la sesión activa y todos los pliegues completados?',
+    tempError:'Introduce una temperatura válida de 50–90°F (10–32°C).',
+    dateError:'Selecciona una fecha y hora de inicio válidas.',
+    futureError:'La fermentación no puede comenzar en el futuro.',
+    completed:'Completada',mins:'min',hours:'h',days:'d',
+    resume:'Continuar fermentación',
+    resumeInfo:'Inicio {T} · {F} de 4 pliegues realizados',
+    finishedNote:'Fermentación iniciada {S}; terminada {E}; duración {D}; {F}/4 pliegues completados; temperatura de masa {T}°F. Confirma la subida y el punto de fermentación observando la masa.'
+  }
+};
+function localDateString(date){
+  return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+}
+function validFermentation(value){
+  if(!value||value.version!==1||typeof value.startAt!=='number'||!Number.isFinite(value.startAt)||
+     value.startAt<Date.UTC(2020,0,1)||value.startAt>Date.now()+60000||
+     !Number.isFinite(value.tempF)||value.tempF<50||value.tempF>90||
+     (value.unit!=='F'&&value.unit!=='C')||
+     !Array.isArray(value.folds)||value.folds.length!==4||
+     !value.folds.every(function(x){return typeof x==='boolean';}))return false;
+  return true;
+}
+function persistFermentation(){
+  try{
+    if(activeFermentation)localStorage.setItem(FERMENT_STORAGE_KEY,JSON.stringify(activeFermentation));
+    else localStorage.removeItem(FERMENT_STORAGE_KEY);
+  }catch(e){
+    document.getElementById('fermentSaveNotice').textContent=lang==='en'?'Saving is unavailable in this browser. Keep the app open or enable local storage.':'No se puede guardar en este navegador. Mantén abierta la aplicación o permite el almacenamiento local.';
+  }
+}
+function fermentationLanguage(){
+  var d=FERMENT_DICT[lang],ids={
+    bulkDateLabel:d.date,fermentActiveLabel:d.active,fermentFoldLabel:d.folds,
+    fermentSaveNotice:d.notice,fermentFinish:d.finish,fermentDiscard:d.discard,
+    studioHomeResumeTitle:d.resume
+  };
+  Object.keys(ids).forEach(function(id){document.getElementById(id).textContent=ids[id]});
+  updateFermentationClock();
+}
+function formatFermentElapsed(ms){
+  var mins=Math.floor(Math.max(0,ms)/60000),days=Math.floor(mins/1440);
+  var h=Math.floor((mins%1440)/60),m=mins%60,d=FERMENT_DICT[lang];
+  return (days?days+d.days+' ':'')+h+d.hours+' '+String(m).padStart(2,'0')+d.mins;
+}
+function updateFermentationClock(){
+  var home=document.getElementById('studioHomeResume');
+  if(!activeFermentation){
+    home.hidden=true;return;
+  }
+  var d=FERMENT_DICT[lang],started=new Date(activeFermentation.startAt);
+  var count=activeFermentation.folds.filter(Boolean).length;
+  var elapsed=Date.now()-activeFermentation.startAt;
+  document.getElementById('fermentElapsed').textContent=formatFermentElapsed(elapsed);
+  document.getElementById('fermentStarted').textContent=d.started+': '+started.toLocaleString(lang==='es'?'es-ES':'en-US',{dateStyle:'medium',timeStyle:'short'});
+  document.getElementById('fermentStatus').textContent=d.inProgress;
+  document.getElementById('fermentFoldCount').textContent=count+' / 4';
+  document.getElementById('fermentFoldProgress').setAttribute('aria-valuenow',String(count));
+  document.getElementById('fermentFoldFill').style.width=(count/4*100)+'%';
+  document.getElementById('studioHomeResumeTitle').textContent=d.resume;
+  document.getElementById('studioHomeResumeInfo').textContent=d.resumeInfo.replace('{T}',formatTime(started)).replace('{F}',count);
+  home.hidden=false;
+}
+function initFermentation(){
+  var now=new Date(),date=document.getElementById('bulkStartDate');
+  date.value=localDateString(now);
+  date.max=localDateString(now);
+  try{
+    var saved=JSON.parse(localStorage.getItem(FERMENT_STORAGE_KEY)||'null');
+    if(validFermentation(saved))activeFermentation=saved;
+  }catch(e){}
+  fermentationLanguage();
+  if(activeFermentation){
+    var started=new Date(activeFermentation.startAt);
+    date.value=localDateString(started);
+    var h=started.getHours();
+    document.getElementById('timeHour').value=String(h%12||12);
+    document.getElementById('timeMin').value=String(Math.floor(started.getMinutes()/5)*5);
+    document.getElementById('timeAmPm').value=h>=12?'PM':'AM';
+    var input=document.getElementById('tempInput');
+    if(activeFermentation.unit==='C'){
+      unit='C';input.value=String(Math.round((activeFermentation.tempF-32)*5/9*10)/10);
+      input.min=10;input.max=32;input.placeholder='22';
+    }else{unit='F';input.value=String(Math.round(activeFermentation.tempF*10)/10);}
+    document.getElementById('btnF').classList.toggle('active',unit==='F');
+    document.getElementById('btnC').classList.toggle('active',unit==='C');
+    updateGauge();
+    renderFermentation(activeFermentation);
+  }
+  setInterval(updateFermentationClock,30000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)updateFermentationClock();});
+  window.addEventListener('focus',updateFermentationClock);
+}
+function finishFermentation(){
+  if(!activeFermentation||!confirm(FERMENT_DICT[lang].finishConfirm))return;
+  var d=FERMENT_DICT[lang],session=activeFermentation,now=new Date(),start=new Date(session.startAt);
+  var notes=d.finishedNote.replace('{S}',start.toLocaleString()).replace('{E}',now.toLocaleString())
+    .replace('{D}',formatFermentElapsed(now.getTime()-start.getTime()))
+    .replace('{F}',session.folds.filter(Boolean).length).replace('{T}',Math.round(session.tempF*10)/10);
+  document.getElementById('journalDate').value=localDateString(now);
+  document.getElementById('journalNotes').value=notes;
+  var inputs=JSON.parse('null');
+  try{inputs=JSON.parse(localStorage.getItem(RECIPE_KEY)||'null');}catch(e){}
+  if(inputs&&Number.isFinite(inputs.hydration))document.getElementById('journalHydration').value=inputs.hydration;
+  activeFermentation=null;persistFermentation();clearFermentationUI();
+  switchTab(6);
+  document.getElementById('journalName').focus();
+}
+function discardFermentation(){
+  if(!activeFermentation||!confirm(FERMENT_DICT[lang].discardConfirm))return;
+  activeFermentation=null;persistFermentation();clearFermentationUI();
+}
+function clearFermentationUI(){
+  document.getElementById('fermentSession').hidden=true;
+  document.getElementById('resultDivider').style.display='none';
+  document.getElementById('resultSection').classList.remove('visible');
+  document.getElementById('sfGrid').replaceChildren();
+  _lastStart=null;updateFermentationClock();
 }
 </script>
 </body>
