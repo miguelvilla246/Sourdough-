@@ -304,6 +304,33 @@ header .subtitle { font-size: 13px; }
   *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
 }
 
+
+/* iOS Safari: native date controls have a wide intrinsic size.
+   Keep the journal fields within the card instead of overflowing columns. */
+#studioJournalForm .recipe-grid { min-width: 0; }
+#studioJournalForm .recipe-field { min-width: 0; max-width: 100%; }
+#studioJournalForm .recipe-field input,
+#studioJournalForm .recipe-field select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+#studioJournalForm input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  font-size: 16px;
+  line-height: normal;
+}
+#studioJournalForm input[type="date"]::-webkit-date-and-time-value {
+  min-width: 0;
+  text-align: left;
+}
+@media (max-width: 600px) {
+  #studioJournalForm .recipe-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Local-first active bulk fermentation */
 .session-date-field {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:var(--text-light);font-size:12px}
 .session-date-field input {min-width:0;max-width:180px;width:55%;padding:11px;border:1.5px solid var(--wheat);border-radius:8px;background:var(--cream);color:var(--dark-crust);font:13px 'DM Mono',monospace}
