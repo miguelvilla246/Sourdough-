@@ -12,6 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=studio2">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./guided-bake.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -440,6 +441,25 @@ header .subtitle { font-size: 13px; }
       <h3 id="studioSavedTitle">Saved recipes</h3>
       <p class="studio-muted" id="studioSavedHint">Stored privately on this device. No account needed.</p>
       <div id="studioSavedList"></div>
+    </section>
+
+    <section id="guidedBake" class="guided-bake" aria-labelledby="guidedTitle">
+      <div class="guided-top">
+        <div>
+          <span class="guided-eyebrow" id="guidedEyebrow">FROM INGREDIENTS TO LOAF</span>
+          <h3 id="guidedTitle">Guided Bake</h3>
+          <p id="guidedIntro" class="guided-intro">Seven practical stages from recipe to finished loaf, saved on this phone.</p>
+        </div>
+        <span class="guided-count" id="guidedCount">0 / 7</span>
+      </div>
+      <div class="guided-progress" id="guidedProgress" role="progressbar" aria-label="Completed baking stages" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><div id="guidedProgressFill"></div></div>
+      <div class="guided-recipe" id="guidedRecipe">Recipe preview</div>
+      <p id="guidedFeedback" class="guided-feedback" role="status" aria-live="polite"></p>
+      <div class="guided-buttons">
+        <button id="guidedStart" class="guided-start" type="button">Start guided bake</button>
+      </div>
+      <div id="guidedSteps"></div>
+      <p id="guidedNote" class="guided-note"></p>
     </section>
     <details class="studio-details"><summary id="studioHydSummary">Already mixed? Check your actual hydration</summary>
       <!-- TAB 1: Hydration -->
@@ -1473,5 +1493,6 @@ function clearFermentationUI(){
   _lastStart=null;updateFermentationClock();
 }
 </script>
+<script src="./guided-bake.js" defer></script>
 </body>
 </html>
