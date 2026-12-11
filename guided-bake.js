@@ -156,6 +156,14 @@ function setup(){
   clock.apply(this,arguments);
   render();
  };
+ ['calculate','toggleFold','discardFermentation'].forEach(function(name){
+  var original=window[name];
+  if(typeof original==='function')window[name]=function(){
+   var result=original.apply(this,arguments);
+   render();
+   return result;
+  };
+ });
  window.addEventListener('focus',render);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
  render();
