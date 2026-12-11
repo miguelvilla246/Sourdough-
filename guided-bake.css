@@ -1,0 +1,28 @@
+
+.guided-bake{margin-top:25px;padding:22px;background:#faf7f2;border:1px solid var(--mellow);border-radius:16px;box-shadow:var(--card-shadow)}
+.guided-top{display:flex;justify-content:space-between;align-items:start;gap:14px}
+.guided-eyebrow{font-size:10px;letter-spacing:.17em;color:var(--crust)}
+.guided-bake h3{font:700 26px/1.25 'Playfair Display',Georgia,serif;color:var(--dark-crust);margin:8px 0}
+.guided-intro,.guided-note{font-size:12px;color:var(--text-light);line-height:1.75}
+.guided-count{background:#f0e2d0;color:var(--dark-crust);padding:8px 10px;border-radius:30px;font-size:12px;white-space:nowrap}
+.guided-progress{height:9px;background:#e0d0ba;border-radius:20px;overflow:hidden;margin:16px 0}
+.guided-progress>div{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .2s}
+.guided-recipe{padding:12px;background:var(--cream);border-radius:9px;color:var(--text-light);font-size:12px;line-height:1.8}
+.guided-feedback{font-size:12px;line-height:1.7;color:var(--crust);min-height:1em;margin:11px 0}
+.guided-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.guided-buttons button,.guided-step-actions button{font:500 12px 'DM Mono',monospace;min-height:43px;padding:11px 13px;border-radius:9px;cursor:pointer}
+.guided-start,.guided-link{background:var(--dark-crust);border:1px solid var(--dark-crust);color:white}
+.guided-step{border-top:1px solid var(--mellow);padding:18px 0}
+.guided-step-header{display:flex;gap:13px;align-items:flex-start}
+.guided-number{width:34px;height:34px;flex-shrink:0;border-radius:50%;background:#e9dac5;color:var(--dark-crust);display:flex;align-items:center;justify-content:center;font-size:12px}
+.guided-step.done .guided-number{background:#dcebd5;color:#355e30}
+.guided-step-text{min-width:0;flex:1}
+.guided-step-text h4{font-size:14px;line-height:1.5;color:var(--dark-crust)}
+.guided-step-text p{font-size:12px;line-height:1.75;color:var(--text-light);margin-top:9px}
+.guided-checkpoint{border-left:3px solid var(--wheat);padding:10px;background:#f5ede0;border-radius:3px}
+.guided-step-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.guided-check{background:transparent;border:1px solid var(--wheat);color:var(--dark-crust)}
+.guided-check[aria-pressed=true]{background:#e0ecd9;border-color:#83a576;color:#365d32}
+.guided-timer-status{color:#446c36!important}
+.guided-note{margin-top:7px}
+@media(max-width:600px){.guided-bake{padding:16px}.guided-bake h3{font-size:24px}}
